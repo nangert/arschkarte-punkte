@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe11a">
+<title>Arschkarte – Punktezähler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>ARSCHKARTE</h1>
+    <p class="sub">Punktezähler</p>
+    <p id="conn" class="conn"></p>
+  </header>
+
+  <section id="landing" class="box" hidden>
+    <button id="newGameBtn" type="button" class="big">Neues Spiel starten</button>
+    <p class="hint">Dieses Gerät wird die Spielleitung: hier wird die Lösung eingegeben, und hier liegt der Spielstand. Lass es während des Spiels offen.</p>
+    <button id="resumeBtn" type="button" class="secondary" hidden></button>
+    <form id="codeForm">
+      <label for="codeInput" class="label">Oder einem Spiel beitreten</label>
+      <div class="row">
+        <input id="codeInput" placeholder="Spielcode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <button>Beitreten</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="game" hidden>
+    <p id="phaseBar" class="phase"></p>
+
+    <section id="join" class="box" hidden>
+      <h2>Mitspielen</h2>
+      <form id="joinForm" class="row">
+        <input id="nameInput" maxlength="30" placeholder="Dein Name oder Teamname" autocomplete="off" enterkeyhint="go">
+        <button>Los</button>
+      </form>
+      <p class="hint">Im Team spielt ihr unter einem Namen: alle Handys eines Teams geben denselben Namen ein.</p>
+    </section>
+
+    <section id="play" class="box" hidden>
+      <p class="me">Du spielst als <b id="meName"></b></p>
+      <form id="answerForm">
+        <label for="answerInput" class="label">Deine Antwort</label>
+        <div class="row">
+          <input id="answerInput" inputmode="decimal" autocomplete="off" enterkeyhint="send" placeholder="z. B. 1886 oder 1,72">
+          <button id="answerBtn">Abgeben</button>
+        </div>
+        <p id="answerStatus" class="hint"></p>
+      </form>
+      <div id="cardArea">
+        <p class="label">Deine Arschkarte</p>
+        <p id="cardHint" class="hint"></p>
+        <div id="cardChips" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="host" class="box host" hidden>
+      <h2>Spielleitung</h2>
+      <p id="hostStatus" class="status"></p>
+      <form id="solutionForm" hidden>
+        <label for="solutionInput" class="label">Richtige Lösung (von der Karte)</label>
+        <div class="row">
+          <input id="solutionInput" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="z. B. 1886">
+          <button>Auswerten</button>
+        </div>
+      </form>
+      <div id="hostButtons" class="stack"></div>
+      <details id="hostSettings">
+        <summary>Einladen &amp; Einstellungen</summary>
+        <p class="label">Link für die Mitspieler</p>
+        <p id="inviteLink" class="link"></p>
+        <div class="row">
+          <button id="shareBtn" type="button">Teilen</button>
+          <button id="copyBtn" type="button" class="secondary">Kopieren</button>
+        </div>
+        <p class="label">Spielvariante</p>
+        <label class="radio"><input type="radio" name="variant" value="1"> <span><b>1</b> – Arschkarte vor dem Aufdecken setzen, nicht auf sich selbst</span></label>
+        <label class="radio"><input type="radio" name="variant" value="2"> <span><b>2</b> – Arschkarte nach dem Aufdecken setzen, auch auf sich selbst</span></label>
+        <p id="variantHint" class="hint"></p>
+        <div class="row">
+          <button id="resetBtn" type="button" class="secondary">Punkte auf 0, neu anfangen</button>
+          <button id="endBtn" type="button" class="danger">Spiel beenden</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="box">
+      <h2 id="roundTitle">Diese Runde</h2>
+      <p id="solutionBanner" class="banner" hidden></p>
+      <ul id="roundList" class="list"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Punktestand</h2>
+      <ol id="scoreboard" class="list"></ol>
+    </section>
+  </div>
+
+  <footer>Inoffizieller Punktezähler für das Kartenspiel „Arschkarte“ (© Kylskåpspoesi AB). Die Fragen kommen von den Karten.</footer>
+</main>
+<p id="toast" class="toast" hidden></p>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
